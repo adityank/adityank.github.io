@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="AK">
+  <rect width="64" height="64" rx="13" fill="#155b4b"/>
+  <path d="M9 8h46v48H9z" fill="none" stroke="#c9e76a" stroke-opacity=".35" stroke-width="1"/>
+  <text x="32" y="40" text-anchor="middle" fill="#c9e76a" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="25" font-weight="800" letter-spacing="-2">AK</text>
+</svg>

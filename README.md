@@ -1,42 +1,76 @@
-# Dev Landing Page
+# Aditya Kamble — Personal Website
 
-Minimal landing page for developers.
+[![Website](https://img.shields.io/badge/website-adityank.github.io-155b4b?style=flat-square)](https://adityank.github.io/)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-Aditya%20Kamble-0A66C2?style=flat-square&logo=linkedin)](https://www.linkedin.com/in/kambleaditya/)
 
-Developers don't talk much. Their code does all the talking. So here's a minimal landing page for developers.
+Personal website and portfolio of **Aditya Kamble** — software engineer, platform builder, and curious human based in the San Francisco Bay Area.
 
-## Why? [![start with why](https://img.shields.io/badge/start%20with-why%3F-brightgreen.svg?style=flat)](http://www.ted.com/talks/simon_sinek_how_great_leaders_inspire_action)
+I work on distributed systems, databases, and cloud infrastructure, with an interest in technical leadership and entrepreneurial ideas. This site brings together my professional experience, engineering interests, patents, and a little about what I enjoy outside work.
 
-I wanted a dev landing page to showcase everything I do online and I wanted it to be minimal and right to the point rather beautiful and hefty. And I think most of the devs out there would want the same.
+🌐 **Visit:** [adityank.github.io](https://adityank.github.io/)
 
-So I sat down one night and created this **Dev Landing Page**. Feel free to fork, clone, play around and make this your own.
+## What's Inside
 
-## Themes
+- **Selected Impact** — Highlights from building and scaling infrastructure platforms.
+- **Areas of Focus** — Distributed data systems, cloud-native platforms, and infrastructure automation.
+- **Experience** — Professional journey at Salesforce and Splunk, along with earlier work.
+- **Patents** — Two granted US patents in infrastructure and cloud software.
+- **Education** — Carnegie Mellon University and IIT Indore.
+- **Beyond Work** — Weekend tennis around the Bay Area, restaurant discoveries, and reading.
 
-Dev Landing Page comes in 9 **material themes**.
+## A Little More About Me
 
-![9 Material Themes](https://image.ibb.co/jJVKCn/dev_landing_page_themes.jpg)
+Outside engineering, I enjoy:
 
-If none of these themes fit within your taste, it's quite easy to customize and create your own too. 
+- 🎾 **Tennis:** Usually on court over the weekends around San Francisco and the Bay Area. UTR/NTRP-style level: 3.25. Always up for a hit!
+- 🍜 **Food:** Exploring restaurants and finding the next great spot. [Find me on Beli](https://beliapp.co/app/adiityank).
+- 📚 **Reading:** Always making room for new ideas. [Connect on Goodreads](https://www.goodreads.com/user/show/52121682).
 
-## GitHub Pages
+## Built With
 
-GitHub makes it easy to create personal websites. Follow this link - [GitHub Pages](https://pages.github.com/) to know how or follow the steps below.
+This is a lightweight, responsive static website built with:
 
-If you already have a GitHub profile (obviously)
+- HTML5
+- CSS3
+- Vanilla JavaScript
+- Inline SVG illustrations
+- Google Fonts — DM Sans and Space Mono
 
-* Create a new repo with the name `{username}.github.io`
-* Clone/Fork this repo and copy the files to your newly created repo
-* Customize your name, links and everything else for your landing page
-* `git push`
+No frontend framework, package manager, or build step required.
 
-Voila! Your site should be live at `https://{username}.github.io`
+## Running Locally
 
-Here's mine, but I revamped my **Dev Landing Page** with React and some magic - [Dinesh Pandiyan](https://flexdinesh.github.io)
+Clone the repository:
 
-### Custom Domain
+```bash
+git clone https://github.com/adityank/adityank.github.io.git
+cd adityank.github.io
+```
 
-If you want to make your new landing page available under a domain like `{username}.com` you can get started here - [Setting up a custom domain](https://help.github.com/articles/quick-start-setting-up-a-custom-domain/).
+Open `index.html` directly in your browser, or start a local server:
 
-## License
+```bash
+python3 -m http.server 8000
+```
 
-MIT © Dinesh Pandiyan
+Then visit [http://localhost:8000](http://localhost:8000).
+
+## Deployment
+
+The website is hosted on **GitHub Pages**.
+
+Updates to the site can be made in `index.html` and pushed to the repository's configured publishing branch.
+
+Live URL: [https://adityank.github.io/](https://adityank.github.io/)
+
+## Connect
+
+- [LinkedIn](https://www.linkedin.com/in/kambleaditya/)
+- [GitHub](https://github.com/adityank)
+- [Email](mailto:adiityank@gmail.com)
+
+---
+
+Built with curiosity, ambition, and a good rally.
+
+© 2026 Aditya Kamble

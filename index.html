@@ -1,40 +1,481 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-	<meta charset="utf-8">
-	<meta http-equiv="X-UA-Compatible" content="IE=edge">
-	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#f2f0e8" />
+  <meta name="description" content="Aditya Kamble — software engineer, platform builder, tennis player, restaurant explorer, and curious reader in the San Francisco Bay Area." />
+  <meta property="og:title" content="Aditya Kamble — Engineer, Builder, Curious Human" />
+  <meta property="og:description" content="Distributed systems, cloud infrastructure, leadership, tennis, restaurants, and books." />
+  <title>Aditya Kamble — Engineer, Builder, Curious Human</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --paper: #f2f0e8;
+      --paper-2: #e8e7dc;
+      --ink: #17221e;
+      --muted: #5e6a63;
+      --line: #d4d8cd;
+      --green: #155b4b;
+      --green-dark: #0e4035;
+      --lime: #c9e76a;
+      --white: #fffef9;
+      --mono: "Space Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+      --sans: "DM Sans", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --content: 1120px;
+    }
 
-	<title>Aditya Kamble | Awesome Dev</title>
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 88px; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--sans); -webkit-font-smoothing: antialiased; }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; }
+    ::selection { background: var(--lime); color: var(--ink); }
+    .progress { position: fixed; inset: 0 auto auto 0; z-index: 100; height: 3px; width: 0; background: var(--green); }
+    .site-header { position: sticky; top: 0; z-index: 50; border-bottom: 1px solid rgba(23,34,30,.10); background: rgba(242,240,232,.92); backdrop-filter: blur(16px); }
+    .nav-wrap { width: min(var(--content), calc(100% - 48px)); min-height: 72px; margin: auto; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { display: inline-flex; align-items: center; gap: 11px; font-size: 14px; font-weight: 800; letter-spacing: -.04em; }
+    .brand-mark { width: 34px; height: 34px; display: grid; place-items: center; background: var(--green); color: var(--lime); font-family: var(--mono); font-size: 11px; letter-spacing: -.08em; }
+    .nav-links { display: flex; align-items: center; gap: 28px; color: var(--muted); font-size: 12px; font-weight: 600; }
+    .nav-links a { transition: color .2s ease; }
+    .nav-links a:hover, .nav-links a.active { color: var(--green); }
+    .nav-contact { border: 1px solid var(--green); padding: 10px 14px; color: var(--green); font-size: 12px; font-weight: 700; transition: background .2s ease, color .2s ease; }
+    .nav-contact:hover { background: var(--green); color: var(--white); }
+    .menu-toggle { display: none; border: 1px solid var(--line); background: transparent; color: var(--ink); padding: 9px 11px; cursor: pointer; }
 
-	<link rel="icon" href="favicon.ico" type="image/png" />
+    main { overflow: clip; }
+    .wrap { width: min(var(--content), calc(100% - 48px)); margin-inline: auto; }
+    .eyebrow { display: flex; align-items: center; gap: 10px; color: var(--green); font: 700 10px/1.5 var(--mono); letter-spacing: .12em; text-transform: uppercase; }
+    .eyebrow::before { content: ""; width: 24px; height: 1px; background: currentColor; }
+    .hero { padding: 92px 0 86px; }
+    .hero-grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(280px, .75fr); gap: 76px; align-items: center; }
+    h1 { max-width: 760px; margin: 25px 0 24px; font-size: clamp(48px, 7.2vw, 86px); line-height: .99; letter-spacing: -.075em; font-weight: 800; }
+    h1 .accent { color: var(--green); }
+    .hero-copy { max-width: 650px; color: var(--muted); font-size: 17px; line-height: 1.75; }
+    .hero-meta { display: flex; flex-wrap: wrap; gap: 18px; margin-top: 29px; color: var(--muted); font: 10px var(--mono); letter-spacing: .04em; text-transform: uppercase; }
+    .hero-meta span { display: inline-flex; align-items: center; gap: 8px; }
+    .hero-meta i { width: 6px; height: 6px; border-radius: 50%; background: var(--green); display: inline-block; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 34px; }
+    .button { display: inline-flex; align-items: center; justify-content: center; gap: 12px; min-height: 46px; padding: 0 18px; font-size: 12px; font-weight: 700; transition: transform .2s ease, background .2s ease; }
+    .button:hover { transform: translateY(-2px); }
+    .button-primary { background: var(--green); color: var(--white); }
+    .button-primary:hover { background: var(--green-dark); }
+    .button-secondary { border: 1px solid var(--line); color: var(--ink); }
+    .button-secondary:hover { background: var(--white); }
+    .button .arrow { font-size: 16px; line-height: 1; }
 
-	<link href="https://fonts.googleapis.com/css?family=Reem+Kufi|Roboto:300" rel="stylesheet">
-	<link href="https://use.fontawesome.com/releases/v5.0.8/css/all.css" rel="stylesheet">
-	<link rel="stylesheet" href="css/reset.css">
-	<link rel="stylesheet" href="css/styles.css">
-	<link rel="stylesheet" href="css/themes/indigo-white.css">
-	<!-- <link rel="stylesheet" href="css/themes/green-white.css"> -->
-	<!-- <link rel="stylesheet" href="css/themes/red-white.css"> -->
-	<!-- <link rel="stylesheet" href="css/themes/grey-white.css"> -->
-	<!-- <link rel="stylesheet" href="css/themes/white-indigo.css"> -->
-	<!-- <link rel="stylesheet" href="css/themes/white-blue.css"> -->
-	<!-- <link rel="stylesheet" href="css/themes/white-grey.css"> -->
-	<!-- <link rel="stylesheet" href="css/themes/white-red.css"> -->
-	<!-- <link rel="stylesheet" href="css/themes/yellow-black.css"> -->
+    .systems-card { position: relative; min-height: 350px; padding: 24px; overflow: hidden; background: var(--green-dark); color: var(--white); }
+    .systems-card::before { content: ""; position: absolute; inset: 0; opacity: .13; background-image: linear-gradient(rgba(255,255,255,.35) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.35) 1px, transparent 1px); background-size: 26px 26px; mask-image: linear-gradient(to bottom, black, transparent 92%); }
+    .card-top, .card-bottom { position: relative; z-index: 1; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .card-top { font: 10px var(--mono); text-transform: uppercase; letter-spacing: .1em; color: #b8d1c4; }
+    .live-dot { display: inline-flex; align-items: center; gap: 7px; }
+    .live-dot::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--lime); box-shadow: 0 0 0 4px rgba(201,231,106,.12); }
+    .network { position: relative; z-index: 1; display: block; width: 100%; height: 220px; margin: 10px 0; }
+    .card-bottom { align-items: flex-end; border-top: 1px solid rgba(255,255,255,.2); padding-top: 15px; }
+    .card-bottom strong { display: block; font-size: 16px; letter-spacing: -.04em; }
+    .card-bottom small { color: #b8d1c4; font: 9px var(--mono); text-transform: uppercase; letter-spacing: .08em; }
+    .card-index { color: var(--lime); font: 11px var(--mono); }
+
+    .ticker { border-block: 1px solid var(--line); background: var(--paper-2); overflow: hidden; }
+    .ticker-inner { width: max-content; display: flex; gap: 34px; padding: 15px 0; color: var(--muted); font: 10px var(--mono); letter-spacing: .1em; text-transform: uppercase; }
+    .ticker-inner span::after { content: "✳"; color: var(--green); padding-left: 34px; }
+
+    section.content-section { padding: 92px 0; border-bottom: 1px solid var(--line); }
+    .section-heading { display: grid; grid-template-columns: 180px 1fr; gap: 34px; align-items: start; margin-bottom: 42px; }
+    .section-heading .eyebrow { padding-top: 11px; }
+    h2 { margin: 0; max-width: 700px; font-size: clamp(32px, 4.5vw, 52px); line-height: 1.06; letter-spacing: -.065em; }
+    .section-intro { max-width: 670px; margin: 15px 0 0; color: var(--muted); font-size: 15px; line-height: 1.75; }
+    .impact-grid { display: grid; grid-template-columns: repeat(4, 1fr); border: 1px solid var(--line); background: var(--white); }
+    .impact-item { min-height: 155px; padding: 25px 22px; border-right: 1px solid var(--line); }
+    .impact-item:last-child { border-right: 0; }
+    .impact-value { display: block; color: var(--green); font-size: clamp(28px, 3.2vw, 40px); font-weight: 800; letter-spacing: -.07em; }
+    .impact-label { display: block; margin-top: 12px; color: var(--muted); font-size: 12px; line-height: 1.55; }
+    .impact-source { display: block; margin-top: 12px; color: #89928b; font: 9px var(--mono); text-transform: uppercase; letter-spacing: .05em; }
+
+    .focus-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .focus-card { min-height: 220px; padding: 25px; border: 1px solid var(--line); background: rgba(255,254,249,.58); transition: border-color .2s ease, transform .2s ease; }
+    .focus-card:hover { transform: translateY(-4px); border-color: var(--green); }
+    .focus-num { color: var(--green); font: 10px var(--mono); }
+    .focus-card h3 { margin: 35px 0 10px; font-size: 19px; letter-spacing: -.045em; }
+    .focus-card p { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.7; }
+    .tag-row { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 19px; }
+    .tag { display: inline-block; padding: 6px 8px; border: 1px solid var(--line); color: var(--muted); font: 9px var(--mono); }
+
+    .experience-list { border-top: 1px solid var(--line); }
+    .experience-item { display: grid; grid-template-columns: 180px 1fr; gap: 34px; padding: 32px 0; border-bottom: 1px solid var(--line); }
+    .experience-date { color: var(--muted); font: 10px/1.7 var(--mono); text-transform: uppercase; letter-spacing: .05em; }
+    .experience-date strong { display: block; color: var(--green); font-weight: 700; }
+    .experience-company { display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px; }
+    .experience-company h3 { margin: 0; font-size: 23px; letter-spacing: -.05em; }
+    .experience-company span { color: var(--muted); font-size: 12px; }
+    .experience-role { margin: 7px 0 18px; color: var(--green); font: 10px var(--mono); text-transform: uppercase; letter-spacing: .08em; }
+    .experience-item ul { display: grid; gap: 10px; margin: 0; padding-left: 18px; color: var(--muted); font-size: 13px; line-height: 1.75; }
+    .experience-item li::marker { color: var(--green); }
+    .earlier-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 16px; }
+    .earlier-card { padding: 20px; border: 1px solid var(--line); background: rgba(255,254,249,.45); }
+    .earlier-card .date { color: var(--green); font: 9px var(--mono); text-transform: uppercase; }
+    .earlier-card h3 { margin: 10px 0 5px; font-size: 15px; letter-spacing: -.03em; }
+    .earlier-card p { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.6; }
+
+    .patent-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .patent-card { position: relative; min-height: 205px; padding: 25px; border: 1px solid var(--line); background: var(--white); }
+    .patent-card::after { content: "↗"; position: absolute; top: 20px; right: 22px; color: var(--green); font-size: 18px; }
+    .patent-card .patent-no { color: var(--green); font: 9px var(--mono); text-transform: uppercase; letter-spacing: .08em; }
+    .patent-card h3 { max-width: 420px; margin: 28px 0 10px; font-size: 22px; letter-spacing: -.05em; }
+    .patent-card p { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.6; }
+    .patent-card .patent-date { display: block; margin-top: 18px; color: #89928b; font: 9px var(--mono); text-transform: uppercase; }
+
+    .education-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .education-card { padding: 24px; border-left: 3px solid var(--green); background: var(--paper-2); }
+    .education-card .school-type { color: var(--green); font: 9px var(--mono); text-transform: uppercase; letter-spacing: .08em; }
+    .education-card h3 { margin: 17px 0 5px; font-size: 19px; letter-spacing: -.04em; }
+    .education-card p { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.6; }
+    .education-card .year { display: block; margin-top: 19px; color: var(--muted); font: 9px var(--mono); }
+    .skills-wrap { display: grid; grid-template-columns: 180px 1fr; gap: 34px; padding-top: 42px; }
+    .skills-label { color: var(--green); font: 10px var(--mono); text-transform: uppercase; letter-spacing: .09em; }
+    .skill-groups { display: grid; gap: 20px; }
+    .skill-group { display: grid; grid-template-columns: 145px 1fr; gap: 18px; }
+    .skill-group strong { font-size: 12px; }
+    .skill-group p { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.7; }
+
+    .personal-grid { display: grid; grid-template-columns: 1.15fr 1fr 1fr; gap: 14px; }
+    .personal-card { display: flex; flex-direction: column; align-items: flex-start; min-height: 275px; padding: 24px; border: 1px solid var(--line); background: var(--white); }
+    .personal-card.tennis-card { background: var(--paper-2); }
+    .personal-card-top { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .personal-icon { width: 34px; height: 34px; display: grid; place-items: center; border: 1px solid var(--line); color: var(--green); font-size: 18px; }
+    .personal-kicker { color: var(--green); font: 9px var(--mono); letter-spacing: .08em; }
+    .personal-card h3 { margin: 32px 0 11px; font-size: 22px; letter-spacing: -.05em; }
+    .personal-card p { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.75; }
+    .personal-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 15px; }
+    .personal-tags span { border: 1px solid var(--line); padding: 5px 7px; color: var(--muted); font: 9px var(--mono); }
+    .personal-link { display: inline-flex; align-items: center; gap: 10px; margin-top: auto; padding-top: 22px; color: var(--green); font-size: 11px; font-weight: 700; }
+    .personal-link:hover { color: var(--green-dark); }
+    .contact-section { padding: 90px 0 76px; background: var(--green-dark); color: var(--white); }
+    .contact-grid { display: grid; grid-template-columns: 1fr auto; gap: 40px; align-items: end; }
+    .contact-section .eyebrow { color: var(--lime); }
+    .contact-section h2 { max-width: 650px; margin-top: 22px; font-size: clamp(42px, 6vw, 70px); }
+    .contact-section p { max-width: 590px; margin: 20px 0 0; color: #c4d1c9; font-size: 14px; line-height: 1.7; }
+    .contact-links { display: flex; flex-direction: column; align-items: flex-start; gap: 13px; padding-bottom: 7px; }
+    .contact-links a { color: var(--lime); font: 11px var(--mono); border-bottom: 1px solid rgba(201,231,106,.35); padding-bottom: 5px; }
+    .contact-links a:hover { color: white; border-color: white; }
+    footer { background: var(--green-dark); color: #99b1a4; }
+    .footer-inner { width: min(var(--content), calc(100% - 48px)); margin: auto; display: flex; justify-content: space-between; gap: 20px; padding: 18px 0 25px; border-top: 1px solid rgba(255,255,255,.15); font: 9px var(--mono); text-transform: uppercase; letter-spacing: .06em; }
+
+    .reveal { opacity: 0; transform: translateY(18px); transition: opacity .65s ease, transform .65s ease; }
+    .reveal.visible { opacity: 1; transform: none; }
+    :focus-visible { outline: 3px solid var(--green); outline-offset: 3px; }
+
+    @media (max-width: 850px) {
+      .hero-grid { grid-template-columns: 1fr; gap: 42px; }
+      .systems-card { max-width: 540px; min-height: 310px; }
+      .network { height: 180px; }
+      .impact-grid { grid-template-columns: repeat(2, 1fr); }
+      .impact-item:nth-child(2) { border-right: 0; }
+      .impact-item:nth-child(-n+2) { border-bottom: 1px solid var(--line); }
+      .focus-grid { grid-template-columns: 1fr 1fr; }
+      .personal-grid { grid-template-columns: 1fr 1fr; }
+      .personal-card.tennis-card { grid-column: 1 / -1; }
+    }
+    @media (max-width: 640px) {
+      html { scroll-padding-top: 70px; }
+      .nav-wrap, .wrap, .footer-inner { width: min(100% - 32px, var(--content)); }
+      .nav-wrap { min-height: 64px; }
+      .menu-toggle { display: inline-flex; }
+      .nav-links { display: none; position: absolute; top: 63px; left: 0; right: 0; padding: 18px 20px 22px; background: var(--paper); border-bottom: 1px solid var(--line); flex-direction: column; align-items: flex-start; gap: 18px; }
+      .nav-links.open { display: flex; }
+      .nav-contact { display: none; }
+      .hero { padding: 66px 0 62px; }
+      h1 { font-size: clamp(46px, 14vw, 68px); }
+      .hero-copy { font-size: 15px; }
+      section.content-section { padding: 66px 0; }
+      .section-heading { grid-template-columns: 1fr; gap: 16px; margin-bottom: 28px; }
+      .section-heading .eyebrow { padding-top: 0; }
+      .impact-item { min-height: 135px; padding: 20px 15px; }
+      .impact-value { font-size: 31px; }
+      .focus-grid, .patent-grid, .education-grid, .earlier-grid, .personal-grid { grid-template-columns: 1fr; }
+      .personal-card.tennis-card { grid-column: auto; }
+      .focus-card { min-height: 190px; }
+      .experience-item { grid-template-columns: 1fr; gap: 12px; padding: 25px 0; }
+      .experience-company h3 { font-size: 21px; }
+      .skills-wrap { grid-template-columns: 1fr; gap: 20px; padding-top: 32px; }
+      .skill-group { grid-template-columns: 1fr; gap: 7px; }
+      .contact-grid { grid-template-columns: 1fr; gap: 28px; }
+      .contact-section { padding: 68px 0 55px; }
+      .footer-inner { flex-direction: column; gap: 8px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
+      .reveal { opacity: 1; transform: none; }
+    }
+  </style>
 </head>
 <body>
-	<main>
-		<div class="intro">Hello, I'm Aditya!</div>
-		<div class="tagline">IITian | Tartan</div>
-		<!-- Find your icons from here - https://fontawesome.com/icons?d=gallery&s=brands -->
-		<div class="icons-social">
-			<a target="_blank" href="https://github.com/adityank"><i class="fab fa-github"></i></a>
-			<a target="_blank" href="https://twitter.com/adityakamble"><i class="fab fa-twitter"></i></a>
-			<a target="_blank" href="https://stackoverflow.com/story/kambleaditya"><i class="fab fa-stack-overflow"></i></a>
-			<a target="_blank" href="https://www.linkedin.com/in/kambleaditya"><i class="fab fa-linkedin"></i></a>
-			
+  <div class="progress" id="scroll-progress" aria-hidden="true"></div>
+  <header class="site-header">
+    <div class="nav-wrap">
+      <a class="brand" href="#top" aria-label="Aditya Kamble, home">
+        <span class="brand-mark">AK/</span><span>ADITYA KAMBLE</span>
+      </a>
+      <nav class="nav-links" id="nav-links" aria-label="Main navigation">
+        <a href="#impact">Impact</a>
+        <a href="#focus">Focus</a>
+        <a href="#experience">Experience</a>
+        <a href="#patents">Patents</a>
+        <a href="#education">Education</a>
+        <a href="#beyond">Beyond work</a>
+      </nav>
+      <a class="nav-contact" href="#contact">LET'S CONNECT ↗</a>
+      <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-links">Menu</button>
     </div>
-	</main>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div class="reveal">
+          <div class="eyebrow">Software engineering · San Francisco Bay Area</div>
+          <h1>I build systems that <span class="accent">scale</span> — and look for what to build next.</h1>
+          <p class="hero-copy">I'm Aditya, a software engineer working across distributed systems, databases, and cloud infrastructure. I enjoy turning complex engineering problems into platforms that teams can depend on. I'm equally interested in technical depth, leading through execution, and the ideas that can grow into something bigger.</p>
+          <div class="hero-meta">
+            <span><i></i> Platform engineering</span>
+            <span><i></i> Technical leadership</span>
+            <span><i></i> Entrepreneurial curiosity</span>
+          </div>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#experience">Explore my work <span class="arrow">↘</span></a>
+            <a class="button button-secondary" href="mailto:adiityank@gmail.com">Get in touch <span class="arrow">↗</span></a>
+          </div>
+        </div>
+        <aside class="systems-card reveal" aria-label="Abstract distributed systems illustration">
+          <div class="card-top"><span>Systems / 001</span><span class="live-dot">Architecture mindset</span></div>
+          <svg class="network" viewBox="0 0 460 230" role="img" aria-label="Connected nodes representing distributed systems">
+            <defs>
+              <linearGradient id="lineGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c9e76a" stop-opacity=".85"/><stop offset="1" stop-color="#b8d1c4" stop-opacity=".2"/></linearGradient>
+              <filter id="glow"><feGaussianBlur stdDeviation="4" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+            </defs>
+            <g stroke="url(#lineGrad)" stroke-width="1.4" fill="none" opacity=".9">
+              <path d="M45 116 L130 55 L218 92 L316 37 L411 91"/><path d="M45 116 L132 181 L218 92 L313 173 L411 91"/><path d="M130 55 L132 181"/><path d="M218 92 L316 37"/><path d="M218 92 L313 173"/><path d="M316 37 L411 91 L313 173"/><path d="M130 55 L316 173" stroke-dasharray="4 7" opacity=".45"/>
+            </g>
+            <g fill="#c9e76a" filter="url(#glow)"><circle cx="45" cy="116" r="5"/><circle cx="218" cy="92" r="7"/><circle cx="411" cy="91" r="5"/></g>
+            <g fill="#f2f0e8" stroke="#c9e76a" stroke-width="1.5"><rect x="121" y="46" width="18" height="18" rx="3"/><rect x="123" y="172" width="18" height="18" rx="3"/><rect x="307" y="28" width="18" height="18" rx="3"/><rect x="304" y="164" width="18" height="18" rx="3"/></g>
+            <g fill="#b8d1c4" font-family="Space Mono, monospace" font-size="9"><text x="25" y="139">API</text><text x="110" y="35">QUEUE</text><text x="187" y="72">CORE</text><text x="298" y="17">DATA</text><text x="391" y="113">EDGE</text><text x="104" y="207">WORKER</text><text x="300" y="200">CONTROL</text></g>
+          </svg>
+          <div class="card-bottom"><div><small>Engineering lens</small><strong>Make complexity operable.</strong></div><span class="card-index">AK / 26</span></div>
+        </aside>
+      </div>
+    </section>
+
+    <div class="ticker" aria-label="Areas of expertise">
+      <div class="wrap"><div class="ticker-inner"><span>Go</span><span>Kubernetes</span><span>PostgreSQL</span><span>Cloud platforms</span><span>Reliability</span><span>Distributed systems</span><span>Go</span><span>Kubernetes</span><span>PostgreSQL</span><span>Cloud platforms</span></div></div>
+    </div>
+
+    <section class="content-section" id="impact">
+      <div class="wrap">
+        <div class="section-heading reveal">
+          <div class="eyebrow">01 / Selected impact</div>
+          <div><h2>Engineering work, measured in systems.</h2><p class="section-intro">The through-line in my work is making infrastructure more scalable, resilient, secure, and easier to operate.</p></div>
+        </div>
+        <div class="impact-grid reveal">
+          <div class="impact-item"><strong class="impact-value">2</strong><span class="impact-label">granted US patents connected to infrastructure and cloud software</span><small class="impact-source">Patents · granted 2024 &amp; 2025</small></div>
+          <div class="impact-item"><strong class="impact-value">Multi-cloud</strong><span class="impact-label">database service capabilities across AWS and GCP environments</span><small class="impact-source">Salesforce · database platforms</small></div>
+          <div class="impact-item"><strong class="impact-value">Stateful</strong><span class="impact-label">autoscaling, lifecycle automation, upgrades, and self-healing</span><small class="impact-source">Platform engineering</small></div>
+          <div class="impact-item"><strong class="impact-value">Cell-based</strong><span class="impact-label">platform architecture for elastic provisioning and service isolation</span><small class="impact-source">Splunk · cloud platform</small></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="content-section" id="focus">
+      <div class="wrap">
+        <div class="section-heading reveal">
+          <div class="eyebrow">02 / Areas of focus</div>
+          <div><h2>The problems I like working on.</h2><p class="section-intro">I enjoy the engineering underneath the product: the systems, interfaces, and operational tools that let teams ship reliably at scale.</p></div>
+        </div>
+        <div class="focus-grid">
+          <article class="focus-card reveal"><span class="focus-num">FOCUS_01</span><h3>Distributed data systems</h3><p>Database lifecycle management, high availability, write scalability, upgrades, and the control-plane capabilities around stateful services.</p><div class="tag-row"><span class="tag">PostgreSQL</span><span class="tag">Autoscaling</span><span class="tag">Reliability</span></div></article>
+          <article class="focus-card reveal"><span class="focus-num">FOCUS_02</span><h3>Cloud-native platforms</h3><p>Building platform primitives that reduce operational overhead, enable multi-tenancy, and support predictable deployment across environments.</p><div class="tag-row"><span class="tag">Kubernetes</span><span class="tag">Operators</span><span class="tag">Multi-cloud</span></div></article>
+          <article class="focus-card reveal"><span class="focus-num">FOCUS_03</span><h3>Infrastructure automation</h3><p>Making systems easier to provision, secure, observe, recover, and evolve through automation and well-designed developer interfaces.</p><div class="tag-row"><span class="tag">Go</span><span class="tag">Vault</span><span class="tag">CI/CD</span></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="content-section" id="experience">
+      <div class="wrap">
+        <div class="section-heading reveal">
+          <div class="eyebrow">03 / Experience</div>
+          <div><h2>Building platforms across the stack.</h2><p class="section-intro">A progression from software development into platform and infrastructure engineering, with a consistent focus on scale, reliability, and operational simplicity.</p></div>
+        </div>
+        <div class="experience-list">
+          <article class="experience-item reveal">
+            <div class="experience-date"><strong>Dec 2023 — Present</strong>San Francisco, USA</div>
+            <div>
+              <div class="experience-company"><h3>Salesforce</h3><span>San Francisco Bay Area</span></div>
+              <div class="experience-role">Lead Member of Technical Staff</div>
+              <ul>
+                <li>Enhancing lifecycle management for PostgreSQL-based database services, including the move from blue-green to rolling upgrades, maintenance-window automation, autoscaling, operators, and self-healing capabilities.</li>
+                <li>Worked on tenant-level encryption and expanding database-service support across AWS and GCP substrates.</li>
+                <li>Driving the evolution of a monolithic database toward highly available, write-scalable, disaggregated components.</li>
+              </ul>
+            </div>
+          </article>
+          <article class="experience-item reveal">
+            <div class="experience-date"><strong>Oct 2018 — Dec 2023</strong>San Jose, USA</div>
+            <div>
+              <div class="experience-company"><h3>Splunk</h3><span>San Jose, California</span></div>
+              <div class="experience-role">Senior Software Engineer</div>
+              <ul>
+                <li>Built a Kubernetes operator framework with stateful autoscaling and certification tests; alongside a load-balancing service, this enabled multi-tenancy and reduced platform operating overhead.</li>
+                <li>Built and supported a Vault plugin for ephemeral credentials, and automated credential rotation to support SOC 2 compliance.</li>
+                <li>Generalized CI/CD templates and onboarded services to a cell-based architecture, enabling global expansion and elastic provisioning and de-provisioning.</li>
+                <li>Implemented REST APIs for a highly scalable cloud service, orchestrating rollouts for hybrid apps and packages across Linux and Windows deployments.</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+        <div class="earlier-grid">
+          <article class="earlier-card reveal"><span class="date">Jan — Aug 2018 · Carnegie Mellon</span><h3>Software Architect / Client Liaison</h3><p>Led a three-person practicum team for a Data61 Research Lab-sponsored project, building a backend that translated BPMN business processes into Hyperledger Fabric smart contracts.</p></article>
+          <article class="earlier-card reveal"><span class="date">May — Jul 2016 · Mumbai, India</span><h3>Software Developer Intern · HPCL</h3><p>Built application filters and search improvements, and developed workflow web apps for executive teams.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="content-section" id="patents">
+      <div class="wrap">
+        <div class="section-heading reveal">
+          <div class="eyebrow">04 / Patents</div>
+          <div><h2>Ideas that made it into the record.</h2><p class="section-intro">Two granted US patents listed on my resume and LinkedIn profile.</p></div>
+        </div>
+        <div class="patent-grid">
+          <a class="patent-card reveal" href="https://patents.google.com/patent/US12020077B1/en" target="_blank" rel="noopener noreferrer"><span class="patent-no">US 12,020,077 B1</span><h3>Autoscaling in stateful systems</h3><p>A patent relating to autoscaling in stateful systems.</p><span class="patent-date">Granted · June 25, 2024 ↗</span></a>
+          <a class="patent-card reveal" href="https://patents.google.com/patent/US12461738B1/en" target="_blank" rel="noopener noreferrer"><span class="patent-no">US 12,461,738 B1</span><h3>Cloud based service for customer enterprises</h3><p>Enabling cloud-based software delivery into restricted, customer-managed enterprise environments.</p><span class="patent-date">Granted · November 4, 2025 ↗</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="content-section" id="education">
+      <div class="wrap">
+        <div class="section-heading reveal">
+          <div class="eyebrow">05 / Education</div>
+          <div><h2>Foundations in computer science and software engineering.</h2></div>
+        </div>
+        <div class="education-grid">
+          <article class="education-card reveal"><span class="school-type">Graduate · School of Computer Science</span><h3>Carnegie Mellon University</h3><p>Master of Science in Information Technology, Software Engineering</p><span class="year">Pittsburgh, PA · August 2018</span></article>
+          <article class="education-card reveal"><span class="school-type">Undergraduate</span><h3>Indian Institute of Technology, Indore</h3><p>Bachelor of Technology in Computer Science and Engineering</p><span class="year">Indore, India · May 2017</span></article>
+        </div>
+        <div class="skills-wrap reveal">
+          <div class="skills-label">Tools &amp; technologies</div>
+          <div class="skill-groups">
+            <div class="skill-group"><strong>Languages</strong><p>Go · C++ · C · Java · Python · JavaScript</p></div>
+            <div class="skill-group"><strong>Platforms</strong><p>Kubernetes · Docker · Pulsar · Vault · Prometheus · PostgreSQL</p></div>
+            <div class="skill-group"><strong>AWS</strong><p>DynamoDB · Kinesis · S3 · RDS · EC2 · Lambda · CloudWatch</p></div>
+            <div class="skill-group"><strong>Practices</strong><p>Microservices · Cloud computing · CI/CD · Agile · Object-oriented development</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <section class="content-section" id="beyond">
+      <div class="wrap">
+        <div class="section-heading reveal">
+          <div class="eyebrow">06 / Beyond work</div>
+          <div><h2>More than what I build at work.</h2><p class="section-intro">Outside engineering, I like getting out, trying something new, and finding good people to share it with. A few interests that keep me curious away from the screen.</p></div>
+        </div>
+        <div class="personal-grid">
+          <article class="personal-card tennis-card reveal">
+            <div class="personal-card-top"><span class="personal-icon" aria-hidden="true">↗</span><span class="personal-kicker">ON COURT</span></div>
+            <h3>Usually up for a hit.</h3>
+            <p>I play tennis most weekends around San Francisco and the Bay Area. I'm around a 3.25 level and play through Mission Athletic Club and SF Tennis City. Always happy to meet more people to rally with.</p>
+            <div class="personal-tags"><span>3.25 level</span><span>SF + Bay Area</span><span>Weekend tennis</span></div>
+            <a class="personal-link" href="mailto:adiityank@gmail.com?subject=Tennis%20in%20the%20Bay%20Area">Hit me up to play <span aria-hidden="true">↗</span></a>
+          </article>
+          <article class="personal-card reveal">
+            <div class="personal-card-top"><span class="personal-icon" aria-hidden="true">⌁</span><span class="personal-kicker">GOOD FOOD, GOOD FINDS</span></div>
+            <h3>Always saving the next spot.</h3>
+            <p>I love exploring restaurants and finding places worth coming back to. My Beli profile is where I keep the food trail going.</p>
+            <a class="personal-link" href="https://beliapp.co/app/adiityank" target="_blank" rel="noopener noreferrer">Follow my food finds on Beli <span aria-hidden="true">↗</span></a>
+          </article>
+          <article class="personal-card reveal">
+            <div class="personal-card-top"><span class="personal-icon" aria-hidden="true">✳</span><span class="personal-kicker">CURRENTLY / EVENTUALLY READING</span></div>
+            <h3>Curious by default.</h3>
+            <p>I like making room for ideas outside my day-to-day work. Browse my Goodreads profile for what I've read and what I want to pick up next.</p>
+            <a class="personal-link" href="https://www.goodreads.com/user/show/52121682" target="_blank" rel="noopener noreferrer">Find me on Goodreads <span aria-hidden="true">↗</span></a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact-section" id="contact">
+      <div class="wrap contact-grid">
+        <div class="reveal">
+          <div class="eyebrow">07 / Contact</div>
+          <h2>Good systems start with good conversations.</h2>
+          <p>Have an interesting infrastructure problem, want to compare notes on distributed systems, or simply want to connect? Drop me a line.</p>
+        </div>
+        <div class="contact-links reveal">
+          <a href="mailto:adiityank@gmail.com">EMAIL ↗</a>
+          <a href="https://www.linkedin.com/in/kambleaditya/" target="_blank" rel="noopener noreferrer">LINKEDIN ↗</a>
+          <a href="https://github.com/adityank" target="_blank" rel="noopener noreferrer">GITHUB ↗</a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer><div class="footer-inner"><span>© 2026 Aditya Kamble</span><span>Built with curiosity, ambition, and a good rally.</span><span>San Francisco, CA</span></div></footer>
+
+  <script>
+    // Scroll progress indicator.
+    const progress = document.getElementById('scroll-progress');
+    const updateProgress = () => {
+      const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+      const ratio = maxScroll > 0 ? window.scrollY / maxScroll : 0;
+      progress.style.width = `${Math.min(100, Math.max(0, ratio * 100))}%`;
+    };
+    window.addEventListener('scroll', updateProgress, { passive: true });
+    updateProgress();
+
+    // Small-screen navigation.
+    const menuToggle = document.getElementById('menu-toggle');
+    const navLinks = document.getElementById('nav-links');
+    menuToggle.addEventListener('click', () => {
+      const isOpen = navLinks.classList.toggle('open');
+      menuToggle.setAttribute('aria-expanded', String(isOpen));
+      menuToggle.textContent = isOpen ? 'Close' : 'Menu';
+    });
+    navLinks.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+      navLinks.classList.remove('open');
+      menuToggle.setAttribute('aria-expanded', 'false');
+      menuToggle.textContent = 'Menu';
+    }));
+
+    // Reveal sections as they enter the viewport; respect reduced-motion settings.
+    const revealItems = document.querySelectorAll('.reveal');
+    if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+      revealItems.forEach(item => observer.observe(item));
+    } else {
+      revealItems.forEach(item => item.classList.add('visible'));
+    }
+
+    // Highlight the current section in the desktop navigation.
+    const sections = [...document.querySelectorAll('main section[id]')];
+    const navAnchors = [...document.querySelectorAll('.nav-links a')];
+    if ('IntersectionObserver' in window) {
+      const sectionObserver = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (!entry.isIntersecting) return;
+          navAnchors.forEach(anchor => anchor.classList.toggle('active', anchor.getAttribute('href') === `#${entry.target.id}`));
+        });
+      }, { rootMargin: '-25% 0px -65% 0px' });
+      sections.forEach(section => sectionObserver.observe(section));
+    }
+  </script>
 </body>
 </html>
